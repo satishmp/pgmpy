@@ -23,11 +23,11 @@ class TreeviewGUI:
         
         # Configure column headings and widths
         self.tree.heading('#0', text='Employee')
-        self.tree.column('#0', width=100, minwidth=50)
+        self.tree.column('#0', width=120, minwidth=50, stretch=False)
         
         for col in columns:
             self.tree.heading(col, text=col)
-            self.tree.column(col, width=150, minwidth=100)
+            self.tree.column(col, width=150, minwidth=100, stretch=False)
         
         # Create vertical scrollbar
         v_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL, command=self.tree.yview)
@@ -55,22 +55,34 @@ class TreeviewGUI:
 
     
     def add_item(self):
-        """Add a new item to the treeview"""
+        """Add a new item to the treeview with longer content to test horizontal scrolling"""
         import random
         new_id = f"{random.randint(100, 999)}"
-        new_data = (new_id, "New Employee", "General", "new@company.com", "+1-555-XXXX", "New Address", "New City", "USA", "$60,000", "2024-01-01")
+        # Create longer content to demonstrate horizontal scrolling
+        new_data = (
+            new_id, 
+            "New Employee with a Very Long Name", 
+            "General Department", 
+            "very.long.email.address@company-with-long-domain-name.com", 
+            "+1-555-XXXX-EXTENSION-123", 
+            "123 Very Long Street Address with Apartment Number 456B", 
+            "New York City", 
+            "United States of America", 
+            "$60,000.00", 
+            "2024-01-01"
+        )
         
         # Add to General department or create it
         general_item = None
         for item in self.tree.get_children():
-            if self.tree.item(item)['text'] == "General":
+            if self.tree.item(item)['text'] == "General Department":
                 general_item = item
                 break
         
         if not general_item:
-            general_item = self.tree.insert('', 'end', text="General", open=True)
+            general_item = self.tree.insert('', 'end', text="General Department", open=True)
         
-        self.tree.insert(general_item, 'end', text="New Employee", values=new_data)
+        self.tree.insert(general_item, 'end', text="New Employee with a Very Long Name", values=new_data)
     
     def remove_item(self):
         """Remove selected item from treeview"""
