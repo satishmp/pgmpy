@@ -29,22 +29,18 @@ class TreeviewGUI:
             self.tree.heading(col, text=col)
             self.tree.column(col, width=150, minwidth=100)
         
-        # Create horizontal scrollbar
-        h_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.HORIZONTAL, command=self.tree.xview)
-        self.tree.configure(xscrollcommand=h_scrollbar.set)
-        
         # Create vertical scrollbar
         v_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL, command=self.tree.yview)
         self.tree.configure(yscrollcommand=v_scrollbar.set)
         
-        # Grid layout for treeview and scrollbars
-        self.tree.grid(row=0, column=0, sticky='nsew')
-        h_scrollbar.grid(row=1, column=0, sticky='ew')
-        v_scrollbar.grid(row=0, column=1, sticky='ns')
+        # Create horizontal scrollbar
+        h_scrollbar = ttk.Scrollbar(tree_frame, orient=tk.HORIZONTAL, command=self.tree.xview)
+        self.tree.configure(xscrollcommand=h_scrollbar.set)
         
-        # Configure grid weights for proper resizing
-        tree_frame.grid_rowconfigure(0, weight=1)
-        tree_frame.grid_columnconfigure(0, weight=1)
+        # Pack layout for treeview and scrollbars
+        v_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        h_scrollbar.pack(side=tk.BOTTOM, fill=tk.X)
+        self.tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         
         # Add sample data to demonstrate scrolling
         self.populate_tree()
